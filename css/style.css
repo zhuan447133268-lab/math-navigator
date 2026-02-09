@@ -3,10 +3,29 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
     font-family: 'Noto Sans SC', sans-serif;
     background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fed7aa 100%);
     min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* 页面布局：让页脚固定在底部 */
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 主内容区自动填充 */
+main {
+    flex: 1 0 auto;
+}
+
+/* 页脚固定在底部 */
+footer {
+    flex-shrink: 0;
+    margin-top: auto;
 }
 
 .title-font {
