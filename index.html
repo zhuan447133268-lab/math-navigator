@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌈 小学数学乐园 - 知识点导航</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header class="header-gradient py-6 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-center md:text-left">
+                    <h1 class="title-font text-3xl md:text-4xl text-white drop-shadow-lg">
+                        🌈 小学数学乐园
+                    </h1>
+                    <p class="text-white/90 text-sm mt-1">选择知识点，开始学习之旅！</p>
+                </div>
+                
+                <!-- 搜索框 -->
+                <div class="relative w-full md:w-80">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="🔍 搜索知识点..." 
+                        class="w-full px-4 py-3 rounded-full border-2 border-white/30 bg-white/90 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-yellow-400 focus:ring-4 focus:ring-yellow-200 transition-all"
+                    >
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 年级筛选 -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center gap-2 py-3 overflow-x-auto scrollbar-hide">
+                <span class="text-gray-600 font-bold mr-2">选择年级：</span>
+                <button onclick="filterGrade(0)" class="grade-btn active" data-grade="0">
+                    全部
+                </button>
+                <button onclick="filterGrade(1)" class="grade-btn" data-grade="1">
+                    🎒 一年级
+                </button>
+                <button onclick="filterGrade(2)" class="grade-btn" data-grade="2">
+                    📚 二年级
+                </button>
+                <button onclick="filterGrade(3)" class="grade-btn" data-grade="3">
+                    ✏️ 三年级
+                </button>
+                <button onclick="filterGrade(4)" class="grade-btn" data-grade="4">
+                    📐 四年级
+                </button>
+                <button onclick="filterGrade(5)" class="grade-btn" data-grade="5">
+                    🔬 五年级
+                </button>
+                <button onclick="filterGrade(6)" class="grade-btn" data-grade="6">
+                    🎯 六年级
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <!-- 统计信息 -->
+        <div class="stats-bar mb-8">
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-600">
+                <span>📊 共 <strong id="totalCount" class="text-blue-600">0</strong> 个知识点</span>
+                <span>🎯 你已学习 <strong id="learnedCount" class="text-green-600">0</strong> 个</span>
+                <span>💪 累计点击 <strong id="totalClicks" class="text-purple-600">0</strong> 次</span>
+            </div>
+        </div>
+
+        <!-- 热门推荐 -->
+        <section id="popularSection" class="mb-10">
+            <h2 class="section-title">🌟 热门推荐</h2>
+            <div id="popularCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- 动态加载 -->
+            </div>
+        </section>
+
+        <!-- 各年级知识点 -->
+        <div id="gradeSections">
+            <!-- 动态生成 -->
+        </div>
+
+        <!-- 空状态提示 -->
+        <div id="emptyState" class="hidden text-center py-16">
+            <div class="text-6xl mb-4">🤔</div>
+            <p class="text-xl text-gray-500">没有找到相关知识点</p>
+            <p class="text-gray-400 mt-2">试试换个关键词搜索吧！</p>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer-gradient py-8 px-4 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-white/80 text-sm">
+            <p>🌈 小学数学乐园 - 让学习变得有趣！</p>
+            <p class="mt-2">持续更新中... 更多精彩内容敬请期待！</p>
+        </div>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
